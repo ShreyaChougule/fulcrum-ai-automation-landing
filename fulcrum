@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fulcrum — AI automation that runs your busywork</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink: #12151C;
+    --ink-2: #0D0F15;
+    --panel: #1A1F29;
+    --panel-2: #1F2530;
+    --line: #2A3140;
+    --paper: #ECEEE9;
+    --steel: #8A93A3;
+    --steel-dim: #5C6472;
+    --amber: #F2A93B;
+    --amber-dim: #7A5A21;
+    --teal: #5FC7B9;
+    --teal-dim: #2E5551;
+    --radius: 6px;
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'IBM Plex Sans', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:var(--body);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(236,238,233,0.045) 1px, transparent 0);
+    background-size: 28px 28px;
+  }
+
+  a{ color:inherit; text-decoration:none; }
+  ul{ list-style:none; }
+  img{ max-width:100%; display:block; }
+
+  :focus-visible{
+    outline: 2px solid var(--amber);
+    outline-offset: 3px;
+  }
+
+  .wrap{
+    max-width: 1180px;
+    margin:0 auto;
+    padding: 0 32px;
+  }
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--amber);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:8px; height:8px;
+    background:var(--amber);
+    border-radius:1px;
+    display:inline-block;
+    box-shadow: 0 0 8px var(--amber);
+  }
+
+  h1,h2,h3{
+    font-family:var(--display);
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position: sticky;
+    top:0;
+    z-index: 50;
+    background: rgba(18,21,28,0.86);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    height:74px;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:var(--display);
+    font-weight:700;
+    font-size:19px;
+    letter-spacing: -0.01em;
+  }
+  .brand-mark{
+    width:22px; height:22px;
+    position:relative;
+    flex-shrink:0;
+  }
+  .brand-mark svg{ width:100%; height:100%; }
+
+  .nav-links{
+    display:flex;
+    gap:36px;
+    font-size:14.5px;
+    color:var(--steel);
+  }
+  .nav-links a{ transition: color .15s ease; }
+  .nav-links a:hover{ color:var(--paper); }
+
+  .nav-cta{
+    display:flex;
+    align-items:center;
+    gap:20px;
+  }
+
+  .btn{
+    font-family:var(--body);
+    font-weight:600;
+    font-size:14.5px;
+    padding: 11px 22px;
+    border-radius: var(--radius);
+    border: 1px solid transparent;
+    cursor:pointer;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    transition: transform .15s ease, background .15s ease, border-color .15s ease, box-shadow .15s ease;
+    white-space:nowrap;
+  }
+  .btn-primary{
+    background: var(--amber);
+    color: var(--ink-2);
+  }
+  .btn-primary:hover{
+    box-shadow: 0 0 0 1px var(--amber), 0 8px 24px -8px rgba(242,169,59,0.55);
+    transform: translateY(-1px);
+  }
+  .btn-ghost{
+    background: transparent;
+    border-color: var(--line);
+    color: var(--paper);
+  }
+  .btn-ghost:hover{
+    border-color: var(--steel);
+    background: rgba(255,255,255,0.03);
+  }
+  .btn-sm{ padding: 9px 16px; font-size:13.5px; }
+
+  .nav-toggle{
+    display:none;
+    background:none; border:none;
+    color:var(--paper);
+    font-size: 22px;
+    cursor:pointer;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding: 96px 0 80px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 56px;
+    align-items:center;
+  }
+  .hero h1{
+    font-size: 52px;
+    line-height: 1.06;
+    margin: 18px 0 22px;
+  }
+  .hero h1 .accent{ color: var(--amber); }
+  .hero p.lede{
+    font-size: 17px;
+    color: var(--steel);
+    max-width: 480px;
+    margin-bottom: 34px;
+  }
+  .hero-ctas{
+    display:flex;
+    gap: 14px;
+    margin-bottom: 36px;
+    flex-wrap:wrap;
+  }
+  .hero-note{
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--steel-dim);
+    letter-spacing: 0.02em;
+  }
+
+  /* signature diagram */
+  .diagram-card{
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 26px 24px 22px;
+  }
+  .diagram-label{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom: 18px;
+    font-family:var(--mono);
+    font-size:11.5px;
+    color: var(--steel-dim);
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+  }
+  .diagram-label span.live{
+    color: var(--teal);
+    display:flex; align-items:center; gap:6px;
+  }
+  .diagram-label span.live::before{
+    content:"";
+    width:6px; height:6px;
+    border-radius:50%;
+    background: var(--teal);
+    box-shadow: 0 0 6px var(--teal);
+  }
+  svg.pipeline{ width:100%; height:auto; display:block; }
+  .counter-row{
+    display:flex;
+    justify-content:space-between;
+    margin-top: 18px;
+    padding-top:16px;
+    border-top: 1px solid var(--line);
+  }
+  .counter{
+    font-family:var(--mono);
+  }
+  .counter .num{
+    font-size: 26px;
+    color: var(--paper);
+    font-weight:500;
+  }
+  .counter .lbl{
+    font-size: 11px;
+    color: var(--steel-dim);
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    margin-top:2px;
+  }
+
+  /* pulse dot animation along path */
+  .pulse{
+    offset-rotate: 0deg;
+    animation: run 3.4s linear infinite;
+  }
+  @keyframes run{
+    from{ offset-distance: 0%; opacity:0; }
+    5%{ opacity:1; }
+    95%{ opacity:1; }
+    to{ offset-distance: 100%; opacity:0; }
+  }
+
+  /* ---------- STAT STRIP ---------- */
+  .stat-strip{
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    background: var(--panel);
+  }
+  .stat-strip .wrap{
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .stat{
+    padding: 26px 20px;
+    text-align:center;
+    border-right: 1px solid var(--line);
+  }
+  .stat:last-child{ border-right:none; }
+  .stat .num{
+    font-family:var(--mono);
+    font-size: 28px;
+    color: var(--amber);
+  }
+  .stat .lbl{
+    font-size:13px;
+    color:var(--steel);
+    margin-top:6px;
+  }
+
+  /* ---------- SECTION SHARED ---------- */
+  section{ padding: 96px 0; }
+  .section-head{
+    max-width: 620px;
+    margin-bottom: 52px;
+  }
+  .section-head h2{
+    font-size: 34px;
+    margin-top:14px;
+    line-height:1.15;
+  }
+  .section-head p{
+    color: var(--steel);
+    font-size: 16px;
+    margin-top: 14px;
+  }
+  .reveal{
+    opacity:0;
+    transform: translateY(18px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  .reveal.in{ opacity:1; transform:none; }
+
+  /* ---------- PROBLEM GRID ---------- */
+  .problem-grid{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow:hidden;
+  }
+  .problem-card{
+    background: var(--panel);
+    padding: 28px 26px;
+  }
+  .problem-card svg{
+    width: 26px; height:26px;
+    stroke: var(--teal);
+    margin-bottom: 18px;
+  }
+  .problem-card h3{
+    font-size: 16.5px;
+    margin-bottom: 8px;
+    font-weight:600;
+  }
+  .problem-card p{
+    font-size:14px;
+    color:var(--steel);
+  }
+
+  /* ---------- PROCESS ---------- */
+  .process-list{
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+  .process-step{
+    border-top: 2px solid var(--amber);
+    padding-top: 18px;
+  }
+  .process-step .idx{
+    font-family:var(--mono);
+    color: var(--steel-dim);
+    font-size:13px;
+    margin-bottom: 14px;
+    display:block;
+  }
+  .process-step h3{
+    font-size:18px;
+    margin-bottom:10px;
+  }
+  .process-step p{
+    font-size:14px;
+    color:var(--steel);
+  }
+
+  /* ---------- SERVICES ---------- */
+  .services-grid{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  .service-card{
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 26px;
+    transition: border-color .2s ease, transform .2s ease;
+  }
+  .service-card:hover{
+    border-color: var(--teal-dim);
+    transform: translateY(-3px);
+  }
+  .service-card .tag{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--teal);
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+  }
+  .service-card h3{
+    font-size:18px;
+    margin: 10px 0 8px;
+  }
+  .service-card p{
+    font-size:14px;
+    color:var(--steel);
+  }
+
+  /* ---------- RESULTS ---------- */
+  .results-grid{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  .result-card{
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 26px;
+  }
+  .result-card .metric{
+    font-family:var(--mono);
+    font-size: 30px;
+    color: var(--amber);
+    margin-bottom: 6px;
+  }
+  .result-card .desc{
+    font-size:14px;
+    color:var(--steel);
+    margin-bottom:16px;
+  }
+  .result-card .who{
+    font-size:13px;
+    color: var(--steel-dim);
+    border-top: 1px solid var(--line);
+    padding-top:12px;
+  }
+
+  /* ---------- TESTIMONIAL ---------- */
+  .testimonial{
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 48px;
+    display:grid;
+    grid-template-columns: auto 1fr;
+    gap: 32px;
+    align-items:center;
+  }
+  .testimonial .mark{
+    font-family:var(--display);
+    font-size: 64px;
+    color: var(--amber-dim);
+    line-height:1;
+  }
+  .testimonial p.quote{
+    font-family: var(--display);
+    font-size: 21px;
+    line-height:1.45;
+    margin-bottom: 18px;
+  }
+  .testimonial .who{
+    font-family:var(--mono);
+    font-size:13px;
+    color: var(--steel);
+  }
+
+  /* ---------- PRICING ---------- */
+  .pricing-grid{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  .price-card{
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 30px 26px;
+    display:flex;
+    flex-direction:column;
+  }
+  .price-card.highlight{
+    border-color: var(--amber-dim);
+    background: linear-gradient(180deg, rgba(242,169,59,0.06), var(--panel) 40%);
+  }
+  .price-card .plan{
+    font-family:var(--mono);
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    color:var(--steel-dim);
+  }
+  .price-card h3{
+    font-size: 22px;
+    margin: 10px 0 12px;
+  }
+  .price-card .desc{
+    font-size:14px;
+    color:var(--steel);
+    margin-bottom: 20px;
+    flex-grow:1;
+  }
+  .price-card ul{
+    margin-bottom: 24px;
+  }
+  .price-card li{
+    font-size:13.5px;
+    color: var(--steel);
+    padding: 8px 0;
+    border-top: 1px solid var(--line);
+    display:flex;
+    gap:10px;
+  }
+  .price-card li::before{
+    content:"—";
+    color: var(--teal);
+    flex-shrink:0;
+  }
+
+  /* ---------- FAQ ---------- */
+  .faq-list{ max-width: 760px; }
+  .faq-item{
+    border-bottom: 1px solid var(--line);
+  }
+  .faq-q{
+    width:100%;
+    background:none;
+    border:none;
+    color: var(--paper);
+    font-family: var(--display);
+    font-size: 17px;
+    text-align:left;
+    padding: 22px 0;
+    cursor:pointer;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap: 20px;
+  }
+  .faq-q .plus{
+    font-family:var(--mono);
+    color: var(--amber);
+    font-size:20px;
+    transition: transform .2s ease;
+    flex-shrink:0;
+  }
+  .faq-item.open .faq-q .plus{ transform: rotate(45deg); }
+  .faq-a{
+    max-height:0;
+    overflow:hidden;
+    transition: max-height .3s ease;
+  }
+  .faq-a p{
+    font-size:14.5px;
+    color: var(--steel);
+    padding-bottom: 22px;
+    max-width: 640px;
+  }
+
+  /* ---------- FINAL CTA ---------- */
+  .final-cta{
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 64px 56px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .final-cta h2{
+    font-size: 36px;
+    max-width: 640px;
+    margin: 0 auto 16px;
+  }
+  .final-cta p{
+    color:var(--steel);
+    margin-bottom: 30px;
+  }
+  .final-cta .hero-ctas{ justify-content:center; }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    border-top:1px solid var(--line);
+    padding: 48px 0;
+  }
+  .footer-grid{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap: 20px;
+  }
+  .footer-links{
+    display:flex;
+    gap:28px;
+    font-size:13.5px;
+    color:var(--steel);
+  }
+  .footer-links a:hover{ color:var(--paper); }
+  .footer-fine{
+    font-family:var(--mono);
+    font-size:12px;
+    color: var(--steel-dim);
+    margin-top: 22px;
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 980px){
+    .hero-grid{ grid-template-columns: 1fr; }
+    .hero h1{ font-size:40px; }
+    .stat-strip .wrap{ grid-template-columns: repeat(2,1fr); }
+    .stat{ border-bottom:1px solid var(--line); }
+    .problem-grid{ grid-template-columns: 1fr 1fr; }
+    .process-list{ grid-template-columns: 1fr 1fr; }
+    .services-grid{ grid-template-columns: 1fr 1fr; }
+    .results-grid{ grid-template-columns: 1fr; }
+    .pricing-grid{ grid-template-columns: 1fr; }
+    .testimonial{ grid-template-columns: 1fr; text-align:left; }
+  }
+
+  @media (max-width: 680px){
+    .nav-links{ display:none; }
+    .nav-toggle{ display:block; }
+    .wrap{ padding: 0 20px; }
+    .hero{ padding: 56px 0 48px; }
+    .hero h1{ font-size:32px; }
+    section{ padding: 64px 0; }
+    .problem-grid{ grid-template-columns: 1fr; }
+    .process-list{ grid-template-columns: 1fr; }
+    .services-grid{ grid-template-columns: 1fr; }
+    .stat-strip .wrap{ grid-template-columns: 1fr 1fr; }
+    .final-cta{ padding: 44px 24px; }
+    .final-cta h2{ font-size:26px; }
+    .testimonial{ padding: 30px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+    html{ scroll-behavior:auto; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="brand">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 12H10M10 12L7 9M10 12L7 15" stroke="#F2A93B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M14 6H20M20 6L17 3M20 6L17 9" stroke="#5FC7B9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M14 18H20M20 18L17 15M20 18L17 21" stroke="#5FC7B9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      Fulcrum
+    </a>
+    <nav class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#results">Results</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#contact" class="btn btn-primary btn-sm">Book an audit</a>
+      <button class="nav-toggle" aria-label="Toggle menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">AI OPERATIONS FOR GROWING BUSINESSES</p>
+        <h1>Turn your busywork into a <span class="accent">pipeline that runs itself.</span></h1>
+        <p class="lede">We design and install AI systems that handle the repetitive parts of your business — quoting, support replies, data entry, weekly reports — so your team spends time on the work only people can do.</p>
+        <div class="hero-ctas">
+          <a href="#contact" class="btn btn-primary">Book a free automation audit</a>
+          <a href="#process" class="btn btn-ghost">See how it works</a>
+        </div>
+        <p class="hero-note">No contract required for the audit · Most clients see a working system within 3 weeks</p>
+      </div>
+
+      <div class="diagram-card">
+        <div class="diagram-label">
+          <span>Before → After</span>
+          <span class="live">Live system</span>
+        </div>
+        <svg class="pipeline" viewBox="0 0 460 220" xmlns="http://www.w3.org/2000/svg">
+          <!-- before: scattered tasks -->
+          <g font-family="IBM Plex Mono" font-size="9" fill="#5C6472">
+            <circle cx="34" cy="30" r="4" fill="#2A3140" stroke="#5C6472"/>
+            <text x="46" y="34">inbox</text>
+            <circle cx="34" cy="66" r="4" fill="#2A3140" stroke="#5C6472"/>
+            <text x="46" y="70">spreadsheet</text>
+            <circle cx="34" cy="102" r="4" fill="#2A3140" stroke="#5C6472"/>
+            <text x="46" y="106">phone</text>
+            <circle cx="34" cy="138" r="4" fill="#2A3140" stroke="#5C6472"/>
+            <text x="46" y="142">forms</text>
+            <circle cx="34" cy="174" r="4" fill="#2A3140" stroke="#5C6472"/>
+            <text x="46" y="178">slack</text>
+          </g>
+          <!-- messy dashed lines converging -->
+          <path d="M40 30 C 110 30, 120 100, 168 100" stroke="#2A3140" stroke-width="1.4" stroke-dasharray="3 4" fill="none"/>
+          <path d="M40 66 C 100 66, 120 100, 168 100" stroke="#2A3140" stroke-width="1.4" stroke-dasharray="3 4" fill="none"/>
+          <path d="M40 102 C 90 102, 130 100, 168 100" stroke="#2A3140" stroke-width="1.4" stroke-dasharray="3 4" fill="none"/>
+          <path d="M40 138 C 100 138, 120 100, 168 100" stroke="#2A3140" stroke-width="1.4" stroke-dasharray="3 4" fill="none"/>
+          <path d="M40 174 C 110 174, 120 100, 168 100" stroke="#2A3140" stroke-width="1.4" stroke-dasharray="3 4" fill="none"/>
+
+          <!-- pipeline path (visible for pulse) -->
+          <path id="flow" d="M168 100 L 224 100 L 224 100 L 280 100 L 340 100 L 396 100" stroke="#F2A93B" stroke-width="1.6" fill="none"/>
+
+          <!-- nodes -->
+          <g>
+            <rect x="168" y="86" width="56" height="28" rx="4" fill="#1F2530" stroke="#F2A93B" stroke-width="1.2"/>
+            <text x="196" y="104" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#ECEEE9">Intake</text>
+
+            <rect x="252" y="86" width="56" height="28" rx="4" fill="#1F2530" stroke="#F2A93B" stroke-width="1.2"/>
+            <text x="280" y="104" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#ECEEE9">AI logic</text>
+
+            <rect x="336" y="86" width="80" height="28" rx="4" fill="#1F2530" stroke="#5FC7B9" stroke-width="1.2"/>
+            <text x="376" y="104" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#ECEEE9">Done / routed</text>
+          </g>
+
+          <path d="M224 100 L 252 100" stroke="#F2A93B" stroke-width="1.4"/>
+          <path d="M308 100 L 336 100" stroke="#5FC7B9" stroke-width="1.4"/>
+
+          <circle r="3.4" fill="#F2A93B" style="offset-path:path('M168 100 L 416 100'); animation: run 2.6s linear infinite;"/>
+        </svg>
+
+        <div class="counter-row">
+          <div class="counter">
+            <div class="num" id="counterHours">0</div>
+            <div class="lbl">Hrs reclaimed / month</div>
+          </div>
+          <div class="counter">
+            <div class="num">6 wks</div>
+            <div class="lbl">Avg. payback</div>
+          </div>
+          <div class="counter">
+            <div class="num">24/7</div>
+            <div class="lbl">System uptime</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS STRIP -->
+  <div class="stat-strip">
+    <div class="wrap">
+      <div class="stat"><div class="num">40+</div><div class="lbl">Workflows automated</div></div>
+      <div class="stat"><div class="num">1,200+</div><div class="lbl">Hours reclaimed monthly, across clients</div></div>
+      <div class="stat"><div class="num">6 wks</div><div class="lbl">Average time to payback</div></div>
+      <div class="stat"><div class="num">98%</div><div class="lbl">Clients still running the system a year later</div></div>
+    </div>
+  </div>
+
+  <!-- PROBLEM -->
+  <section id="problem">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">WHERE THE HOURS GO</p>
+        <h2>The work nobody hired anyone to do — and everyone ends up doing.</h2>
+        <p>Most businesses lose their most valuable hours to tasks that follow a pattern. Patterns are exactly what AI systems are good at.</p>
+      </div>
+      <div class="problem-grid reveal">
+        <div class="problem-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round"><path d="M4 4h16v16H4z"/><path d="M4 9h16"/><path d="M9 9v11"/></svg>
+          <h3>Answering the same questions</h3>
+          <p>Support inboxes fill up with the same 10 questions, asked a hundred different ways, every single week.</p>
+        </div>
+        <div class="problem-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+          <h3>Copying data between systems</h3>
+          <p>Orders, leads, and invoices get typed into three different tools by three different people, by hand.</p>
+        </div>
+        <div class="problem-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="9"/></svg>
+          <h3>Chasing invoices and approvals</h3>
+          <p>Someone has to remember to follow up, again, on the thing that was due last Tuesday.</p>
+        </div>
+        <div class="problem-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round"><path d="M4 19V5a1 1 0 0 1 1-1h9l6 6v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M14 4v6h6"/></svg>
+          <h3>Rebuilding the same report</h3>
+          <p>Every Monday, someone opens five tabs and rebuilds a report that could assemble itself overnight.</p>
+        </div>
+        <div class="problem-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/></svg>
+          <h3>Qualifying leads by hand</h3>
+          <p>Good leads sit in a queue behind bad ones until someone has time to sort through all of them.</p>
+        </div>
+        <div class="problem-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg>
+          <h3>Onboarding, one email at a time</h3>
+          <p>New hires and new clients get the same welcome packet, sent manually, one at a time.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">HOW WE WORK</p>
+        <h2>Four stages, in order — nothing gets built before it's been mapped.</h2>
+        <p>We don't sell software licenses. We install a working system, tuned to how your business actually runs.</p>
+      </div>
+      <div class="process-list reveal">
+        <div class="process-step">
+          <span class="idx">01 / Audit</span>
+          <h3>Map the work</h3>
+          <p>We shadow your team for a week and find where automation pays back fastest — not where it looks impressive.</p>
+        </div>
+        <div class="process-step">
+          <span class="idx">02 / Design</span>
+          <h3>Spec the system</h3>
+          <p>We write out the triggers, the logic, the exceptions, and exactly when a human needs to step in.</p>
+        </div>
+        <div class="process-step">
+          <span class="idx">03 / Build</span>
+          <h3>Connect your tools</h3>
+          <p>We wire it into what you already use — email, CRM, spreadsheets, Slack, your phone system.</p>
+        </div>
+        <div class="process-step">
+          <span class="idx">04 / Run</span>
+          <h3>Monitor & tune</h3>
+          <p>We watch performance, adjust the logic, and send you a plain-English report every month.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">WHAT WE AUTOMATE</p>
+        <h2>Built around your operations, not a template.</h2>
+        <p>Every engagement starts from your workflows. These are the areas we're asked to automate most often.</p>
+      </div>
+      <div class="services-grid reveal">
+        <div class="service-card">
+          <span class="tag">Support</span>
+          <h3>Customer support automation</h3>
+          <p>Answers routine questions instantly, drafts replies for complex ones, and hands off to a person the moment it should.</p>
+        </div>
+        <div class="service-card">
+          <span class="tag">Sales</span>
+          <h3>Lead qualification & routing</h3>
+          <p>Scores incoming leads, replies within minutes, and routes the right ones to the right rep automatically.</p>
+        </div>
+        <div class="service-card">
+          <span class="tag">Operations</span>
+          <h3>Data entry & reconciliation</h3>
+          <p>Moves information between your CRM, spreadsheets, and invoicing tools without a person retyping it.</p>
+        </div>
+        <div class="service-card">
+          <span class="tag">Reporting</span>
+          <h3>Dashboards that build themselves</h3>
+          <p>Pulls numbers from wherever they live and delivers the report your team currently builds by hand.</p>
+        </div>
+        <div class="service-card">
+          <span class="tag">Documents</span>
+          <h3>Document processing</h3>
+          <p>Reads contracts, invoices, and forms, and pulls out exactly the fields your team needs to act on.</p>
+        </div>
+        <div class="service-card">
+          <span class="tag">Back office</span>
+          <h3>Internal ops & approvals</h3>
+          <p>Handles scheduling, approval chains, and onboarding steps that currently rely on someone remembering.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="results">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">RESULTS</p>
+        <h2>What it looks like once the system is running.</h2>
+      </div>
+      <div class="results-grid reveal">
+        <div class="result-card">
+          <div class="metric">22 hrs/wk</div>
+          <div class="desc">Reclaimed from manual freight quoting by automating rate lookups and draft replies.</div>
+          <div class="who">Regional logistics brokerage, 34 employees</div>
+        </div>
+        <div class="result-card">
+          <div class="metric">340/mo</div>
+          <div class="desc">Leads qualified and routed automatically each month, with zero added headcount.</div>
+          <div class="who">Multi-location dental group</div>
+        </div>
+        <div class="result-card">
+          <div class="metric">6 hrs → 4 min</div>
+          <div class="desc">Average first-response time on support tickets, after launch of the support system.</div>
+          <div class="who">Direct-to-consumer skincare brand</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIAL -->
+  <section id="testimonial">
+    <div class="wrap">
+      <div class="testimonial reveal">
+        <div class="mark">"</div>
+        <div>
+          <p class="quote">We stopped hiring for the roles we thought we needed and started asking what could just run on its own. Fulcrum found four of those in the first month.</p>
+          <p class="who">— Operations Director, e-commerce logistics client</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">HOW WE PRICE</p>
+        <h2>Three ways to work with us — start wherever makes sense.</h2>
+      </div>
+      <div class="pricing-grid reveal">
+        <div class="price-card">
+          <span class="plan">Start here</span>
+          <h3>Automation audit</h3>
+          <p class="desc">A one-week deep dive into your workflows, with a prioritized list of what's worth automating first.</p>
+          <ul>
+            <li>Process mapping across your team</li>
+            <li>Ranked opportunities by payback time</li>
+            <li>A written report you can act on, with or without us</li>
+          </ul>
+          <a href="#contact" class="btn btn-ghost btn-sm">Book the audit</a>
+        </div>
+        <div class="price-card highlight">
+          <span class="plan">Most common</span>
+          <h3>Fixed-scope build</h3>
+          <p class="desc">We design, build, and launch one or two workflows end to end, on a fixed timeline and price.</p>
+          <ul>
+            <li>Full build for agreed-upon workflows</li>
+            <li>Integration with your existing tools</li>
+            <li>30 days of tuning after launch</li>
+          </ul>
+          <a href="#contact" class="btn btn-primary btn-sm">Get a quote</a>
+        </div>
+        <div class="price-card">
+          <span class="plan">Ongoing</span>
+          <h3>Managed automation</h3>
+          <p class="desc">We keep building, monitoring, and improving your systems as your business changes, month to month.</p>
+          <ul>
+            <li>New workflows added over time</li>
+            <li>Monthly performance reporting</li>
+            <li>Direct line to the team that built it</li>
+          </ul>
+          <a href="#contact" class="btn btn-ghost btn-sm">Talk to us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">QUESTIONS</p>
+        <h2>Before you book a call.</h2>
+      </div>
+      <div class="faq-list reveal">
+        <div class="faq-item">
+          <button class="faq-q"><span>Will this replace my team?</span><span class="plus">+</span></button>
+          <div class="faq-a"><p>No — it removes the repetitive parts of their job so they can spend time on judgment calls, relationships, and the work a system shouldn't handle alone.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q"><span>How long until we see results?</span><span class="plus">+</span></button>
+          <div class="faq-a"><p>Most fixed-scope builds go live within three weeks. You'll usually see measurable time savings within the first month of running.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q"><span>What tools do you work with?</span><span class="plus">+</span></button>
+          <div class="faq-a"><p>Whatever you already use — most CRMs, email platforms, spreadsheets, Slack, and phone systems. We build around your stack, not the other way round.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q"><span>Is our data secure?</span><span class="plus">+</span></button>
+          <div class="faq-a"><p>Your data stays in your existing systems wherever possible, and any new connections are scoped to only what each workflow needs.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q"><span>Do we need technical staff on our side?</span><span class="plus">+</span></button>
+          <div class="faq-a"><p>No. We handle the build and the maintenance. Your team just needs to tell us how the work happens today.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="final-cta reveal">
+        <p class="eyebrow" style="justify-content:center; margin-bottom:16px;">READY WHEN YOU ARE</p>
+        <h2>See what's automatable in your business.</h2>
+        <p>Book a free audit and get a prioritized list within a week — no obligation to build with us.</p>
+        <div class="hero-ctas">
+          <a href="mailto:hello@fulcrum.example" class="btn btn-primary">Book a free automation audit</a>
+          <a href="#services" class="btn btn-ghost">Browse services</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <a href="#top" class="brand">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 12H10M10 12L7 9M10 12L7 15" stroke="#F2A93B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M14 6H20M20 6L17 3M20 6L17 9" stroke="#5FC7B9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M14 18H20M20 18L17 15M20 18L17 21" stroke="#5FC7B9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        Fulcrum
+      </a>
+      <div class="footer-links">
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a href="#results">Results</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+    <p class="footer-fine">© 2026 Fulcrum Automation. Built for businesses that would rather build the system once than repeat the task forever.</p>
+  </div>
+</footer>
+
+<script>
+  // Mobile nav toggle
+  const toggle = document.querySelector('.nav-toggle');
+  const links = document.querySelector('.nav-links');
+  if (toggle) {
+    toggle.addEventListener('click', () => {
+      const shown = links.style.display === 'flex';
+      links.style.display = shown ? 'none' : 'flex';
+      links.style.cssText += shown ? '' : 'position:absolute; top:74px; left:0; right:0; background:#1A1F29; flex-direction:column; padding:20px 32px; border-bottom:1px solid #2A3140;';
+    });
+  }
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => io.observe(el));
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const q = item.querySelector('.faq-q');
+    const a = item.querySelector('.faq-a');
+    q.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(other => {
+        if (other !== item) { other.classList.remove('open'); other.querySelector('.faq-a').style.maxHeight = null; }
+      });
+      item.classList.toggle('open', !isOpen);
+      a.style.maxHeight = isOpen ? null : a.scrollHeight + 'px';
+    });
+  });
+
+  // Counter animation
+  const counterEl = document.getElementById('counterHours');
+  let started = false;
+  const counterIo = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting && !started) {
+        started = true;
+        const target = 187;
+        const duration = 1400;
+        const startTime = performance.now();
+        function tick(now){
+          const progress = Math.min((now - startTime) / duration, 1);
+          counterEl.textContent = Math.floor(progress * target);
+          if (progress < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      }
+    });
+  }, { threshold: 0.4 });
+  if (counterEl) counterIo.observe(counterEl.closest('.diagram-card'));
+</script>
+
+</body>
+</html>
